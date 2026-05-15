@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+          content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data: https:;
+    font-src 'self';
+    frame-src 'none';
+    frame-ancestors 'none';
+    base-uri 'self';
+    form-action 'self' https://www.chwy.com.tw;
+">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CHWY 醞絲美 | 尊寵商品系列</title>
+    <meta name="description" content="CHWY 醞絲美專業醫美級保養系列，45款修護美白精品，尊寵介紹">
+    <meta name="theme-color" content="#0A0A0B">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://chwy.com.tw/products.html">
+    <meta property="og:title" content="CHWY 醞絲美 | 尊寵商品系列">
+    <meta property="og:description" content="45款醫美級保養品，修護美白商品完整介紹">
+    <style>
+        :root {
+            --bg: #0A0A0B;
+            --gold: #D4AF37;
+            --gold-light: #F5E6A8;
+            --gold-dim: #A68A2E;
+            --text: #FAFAF7;
+            --text-dim: #B8B8B0;
+            --text-muted: #888;
+            --border: rgba(212,175,55,0.15);
+            --border-active: rgba(212,175,55,0.4);
+            --card-bg: linear-gradient(145deg, rgba(212,175,55,0.04), rgba(212,175,55,0.01));
+            --shadow-gold: 0 20px 60px rgba(212,175,55,0.15);
+            --radius-sm: 8px;
+            --radius: 16px;
+            --radius-lg: 20px;
+            --transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        ::selection { background: var(--gold); color: var(--bg); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(var(--gold), var(--gold-dim)); border-radius: 4px; }
+        *:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+        .page-loader {
+            position: fixed; inset: 0; z-index: 10000; background: var(--bg);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .page-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-ring {
+            width: 48px; height: 48px; border: 2px solid rgba(212,175,55,0.2);
+            border-top-color: var(--gold); border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loader-text { margin-top: 20px; color: var(--gold); font-size: 13px; letter-spacing: 4px; }
+
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+            z-index: 101; width: 0%; transition: width 0.1s linear;
+        }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(10,10,11,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: padding 0.3s, background 0.3s;
+        }
+        nav.compact { padding: 10px 40px; background: rgba(10,10,11,0.95); }
+        nav .logo { font-size: 22px; font-weight: 700; color: var(--gold); letter-spacing: 3px; }
+        nav .nav-links { display: flex; gap: 22px; align-items: center; }
+        nav .nav-links a {
+            color: var(--text-dim); text-decoration: none; font-size: 13px;
+            letter-spacing: 2px; transition: color var(--transition); white-space: nowrap;
+        }
+        nav .nav-links a:hover { color: var(--gold); }
+
+        .hero {
+            padding: 150px 20px 70px; text-align: center;
+            background: radial-gradient(ellipse at 50% 30%, rgba(212,175,55,0.14), transparent 65%),
+            radial-gradient(ellipse at 30% 70%, rgba(212,175,55,0.06), transparent 55%), var(--bg);
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+            width: 1px; height: 80px; background: linear-gradient(to bottom, transparent, var(--gold));
+        }
+        .hero .label { font-size: 12px; color: var(--gold); letter-spacing: 8px; margin-bottom: 18px; animation: fadeInUp 0.8s ease both; }
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 64px); font-weight: 300; letter-spacing: 10px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 40%, var(--gold) 70%, var(--gold-light) 100%);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 15px; animation: goldShimmer 4s ease-in-out infinite, fadeInUp 0.8s ease 0.1s both;
+        }
+        @keyframes goldShimmer { 0%,100% { background-position: 0% center; } 50% { background-position: 200% center; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .hero p { font-size: 15px; color: var(--text-muted); letter-spacing: 5px; animation: fadeInUp 0.8s ease 0.2s both; }
+        .hero .stats { margin-top: 35px; display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.3s both; }
+        .hero .stat { color: var(--text-dim); font-size: 14px; letter-spacing: 3px; }
+        .hero .stat span { color: var(--gold); font-size: 30px; font-weight: 300; display: block; margin-bottom: 4px; }
+
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 28px; z-index: 99;
+            width: 48px; height: 48px; border-radius: 50%;
+            background: rgba(212,175,55,0.15); border: 1px solid var(--border-active);
+            color: var(--gold); font-size: 22px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: all var(--transition);
+            backdrop-filter: blur(8px);
+        }
+        .back-to-top.visible { opacity: 1; pointer-events: auto; }
+        .back-to-top:hover { background: var(--gold); color: var(--bg); transform: translateY(-4px); box-shadow: var(--shadow-gold); }
+
+        .filter-bar {
+            position: sticky; top: 70px; z-index: 50;
+            background: rgba(10,10,11,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            padding: 20px; text-align: center; border-bottom: 1px solid var(--border);
+        }
+        .filter-tabs {
+            display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+            padding: 5px; background: rgba(212,175,55,0.04); border: 1px solid var(--border); border-radius: 50px;
+        }
+        .filter-tab {
+            padding: 10px 26px; cursor: pointer; color: var(--text-dim); font-size: 13px;
+            letter-spacing: 3px; border-radius: 50px; transition: all var(--transition);
+            background: transparent; border: none; font-family: inherit; white-space: nowrap;
+        }
+        .filter-tab:hover { color: var(--gold); }
+        .filter-tab.active {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+            color: var(--bg); font-weight: 600; box-shadow: 0 4px 18px rgba(212,175,55,0.3);
+        }
+        .search-box { margin-top: 16px; max-width: 420px; margin-left: auto; margin-right: auto; position: relative; }
+        .search-box input {
+            width: 100%; padding: 13px 44px 13px 48px;
+            background: rgba(212,175,55,0.04); border: 1px solid var(--border);
+            border-radius: 30px; color: var(--text); font-size: 14px; letter-spacing: 1px;
+            outline: none; transition: all var(--transition); font-family: inherit;
+        }
+        .search-box input:focus { border-color: var(--gold); background: rgba(212,175,55,0.08); }
+        .search-box input::placeholder { color: #555; }
+        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 15px; opacity: 0.5; pointer-events: none; }
+        .search-clear {
+            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+            background: rgba(212,175,55,0.15); border: none; color: var(--gold);
+            width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+            font-size: 13px; display: none; align-items: center; justify-content: center; transition: all var(--transition);
+        }
+        .search-clear.visible { display: flex; }
+        .search-clear:hover { background: rgba(212,175,55,0.3); }
+        .active-filters {
+            display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px;
+        }
+        .active-filter-tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 14px; background: rgba(212,175,55,0.08); border: 1px solid var(--border-active);
+            border-radius: 20px; font-size: 11px; color: var(--gold); letter-spacing: 1px;
+        }
+        .active-filter-tag button {
+            background: none; border: none; color: var(--gold); cursor: pointer; font-size: 14px; padding: 0; line-height: 1;
+        }
+
+        .products-section { padding: 50px 30px 120px; max-width: 1440px; margin: 0 auto; }
+        .product-count { text-align: center; color: var(--text-muted); font-size: 13px; letter-spacing: 3px; margin-bottom: 35px; }
+        .product-count span { color: var(--gold); font-weight: 600; font-size: 16px; }
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 22px; grid-auto-flow: dense;
+        }
+        @media (max-width: 600px) { .grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; } }
+
+        .card {
+            position: relative; background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: var(--radius); overflow: hidden; cursor: pointer;
+            transition: all var(--transition); opacity: 0; transform: translateY(24px);
+            animation: cardIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+        .card.featured { grid-column: span 2; }
+        @media (max-width: 600px) { .card.featured { grid-column: span 1; } }
+        .card::before {
+            content: ''; position: absolute; inset: -1px; border-radius: var(--radius);
+            background: linear-gradient(135deg, transparent, rgba(212,175,55,0.5), transparent);
+            opacity: 0; transition: opacity 0.4s; z-index: 0;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude; -webkit-mask-composite: xor; padding: 1px;
+        }
+        .card:hover::before { opacity: 1; }
+        .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-gold); border-color: transparent; }
+        .card-image {
+            position: relative; width: 100%; height: 250px;
+            background: linear-gradient(135deg, #1a1612, #2a1f15, #1a1612);
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
+        }
+        .card.featured .card-image { height: 280px; }
+        .card-image img {
+            width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 1;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card:hover .card-image img { transform: scale(1.08); }
+        .card-icon {
+            font-size: 56px; position: relative; z-index: 1;
+            filter: drop-shadow(0 0 24px rgba(212,175,55,0.5));
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card:hover .card-icon { transform: scale(1.2) rotate(-6deg); }
+        .card.featured .card-icon { font-size: 80px; }
+        .card-image .card-icon { display: none; }
+        .card-image.icon-fallback .card-icon { display: block; }
+        .card-image.icon-fallback img { display: none; }
+        .zoom-hint {
+            position: absolute; top: 10px; left: 10px; z-index: 3;
+            background: rgba(0,0,0,0.65); color: var(--gold); font-size: 14px;
+            width: 30px; height: 30px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s; pointer-events: none;
+        }
+        .card:hover .zoom-hint { opacity: 1; }
+
+        .badge {
+            position: absolute; top: 12px; right: 12px; z-index: 2;
+            background: rgba(10,10,11,0.85); backdrop-filter: blur(8px);
+            color: var(--gold); font-size: 10px; padding: 5px 12px;
+            border-radius: 20px; letter-spacing: 2px; border: 1px solid var(--border-active);
+        }
+        .badge.hot { color: #FF6B6B; border-color: rgba(255,107,107,0.4); }
+        .badge.new { color: #95E1D3; border-color: rgba(149,225,211,0.4); }
+        .card-body { padding: 22px 18px; position: relative; z-index: 1; }
+        .card-category { font-size: 10px; color: var(--gold); letter-spacing: 3px; margin-bottom: 8px; opacity: 0.75; }
+        .card-name { font-size: 16px; color: var(--text); font-weight: 500; margin-bottom: 6px; line-height: 1.4; }
+        .card-spec { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; letter-spacing: 1px; }
+        .card-price { font-size: 22px; color: var(--gold); font-weight: 300; font-family: 'Times New Roman', serif; margin-bottom: 8px; }
+        .card-price small { font-size: 13px; opacity: 0.6; margin-right: 2px; }
+
+        .card-learn-more {
+            display: inline-block; margin-top: 10px; padding: 6px 14px;
+            border: 1px solid var(--border-active); border-radius: 16px;
+            background: rgba(212,175,55,0.05); color: var(--gold);
+            font-size: 11px; letter-spacing: 2px; cursor: pointer;
+            transition: all var(--transition); font-family: inherit;
+            text-align: center; width: 100%;
+        }
+        .card-learn-more:hover { background: rgba(212,175,55,0.15); }
+
+        .highlight { background: rgba(212,175,55,0.35); padding: 0 3px; border-radius: 2px; }
+        .card-overlay {
+            position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgba(10,10,11,0.95) 55%);
+            padding: 24px; display: flex; flex-direction: column; justify-content: flex-end;
+            opacity: 0; transition: opacity 0.4s; pointer-events: none; z-index: 2;
+        }
+        .card:hover .card-overlay { opacity: 1; }
+        .card-overlay-title { font-size: 10px; color: var(--gold); letter-spacing: 3px; margin-bottom: 8px; }
+        .card-overlay-text { font-size: 13px; color: #E8E8E0; line-height: 1.7; }
+
+        .skeleton-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+        .skeleton-image, .skeleton-line {
+            background: linear-gradient(90deg, rgba(212,175,55,0.04), rgba(212,175,55,0.12), rgba(212,175,55,0.04));
+            background-size: 200% 100%; animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .skeleton-image { width: 100%; aspect-ratio: 1; }
+        .skeleton-body { padding: 22px 18px; }
+        .skeleton-line { height: 12px; border-radius: 4px; margin-bottom: 10px; }
+        .skeleton-line.short { width: 40%; }
+        .skeleton-line.medium { width: 70%; }
+
+        .empty { grid-column: 1 / -1; text-align: center; padding: 80px 20px; color: #666; }
+        .empty-icon { font-size: 64px; margin-bottom: 20px; opacity: 0.25; }
+        .empty-text { font-size: 16px; letter-spacing: 3px; margin-bottom: 18px; }
+        .empty-reset {
+            display: inline-block; padding: 12px 28px; background: transparent;
+            border: 1px solid var(--border-active); color: var(--gold); border-radius: 25px;
+            cursor: pointer; font-size: 13px; letter-spacing: 2px; font-family: inherit; transition: all var(--transition);
+        }
+        .empty-reset:hover { background: rgba(212,175,55,0.1); }
+
+        .modal-bg {
+            position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.88); backdrop-filter: blur(10px);
+            display: none; align-items: center; justify-content: center; padding: 20px;
+        }
+        .modal-bg.show { display: flex; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal {
+            background: linear-gradient(145deg, #14110D, #0A0A0B); border: 1px solid var(--border-active);
+            border-radius: var(--radius-lg); max-width: 520px; width: 100%; max-height: 88vh;
+            overflow-y: auto; padding: 40px 30px; text-align: center; position: relative;
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-close {
+            position: absolute; top: 14px; right: 18px; background: none; border: none;
+            color: var(--text-muted); font-size: 26px; cursor: pointer; line-height: 1; transition: all 0.3s;
+        }
+        .modal-close:hover { color: var(--gold); transform: rotate(90deg); }
+        .modal-image-wrap {
+            width: 130px; height: 130px; margin: 0 auto 18px; position: relative;
+            border-radius: 14px; overflow: hidden; cursor: pointer;
+            background: linear-gradient(135deg, #1a1612, #2a1f15, #1a1612);
+        }
+        .modal-image-wrap img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+        .modal-image-wrap .modal-icon {
+            font-size: 64px; position: absolute; inset: 0; display: flex;
+            align-items: center; justify-content: center;
+            filter: drop-shadow(0 0 24px rgba(212,175,55,0.5));
+        }
+        .modal-image-wrap.icon-fallback img { display: none; }
+        .modal-image-wrap.icon-fallback .modal-icon { display: flex; }
+        .modal-name { font-size: 22px; color: var(--text); font-weight: 600; margin-bottom: 6px; letter-spacing: 1px; }
+        .modal-spec { color: var(--text-muted); font-size: 13px; margin-bottom: 18px; letter-spacing: 1px; }
+        .modal-price { font-size: 34px; color: var(--gold); font-weight: 300; margin-bottom: 22px; font-family: 'Times New Roman', serif; }
+        .modal-core {
+            background: rgba(212,175,55,0.04); border-left: 3px solid var(--gold);
+            padding: 16px 18px; margin-bottom: 25px; text-align: left; border-radius: 0 8px 8px 0;
+        }
+        .modal-core-label { font-size: 10px; color: var(--gold); letter-spacing: 3px; margin-bottom: 8px; }
+        .modal-core-text { color: #E8E8E0; font-size: 14px; line-height: 1.8; }
+        .modal-detail {
+            background: rgba(212,175,55,0.03); border-left: 3px solid var(--gold-light);
+            padding: 16px 18px; margin-bottom: 25px; text-align: left; border-radius: 0 8px 8px 0;
+        }
+        .modal-detail-label { font-size: 10px; color: var(--gold-light); letter-spacing: 3px; margin-bottom: 8px; }
+        .modal-detail-text { color: #E8E8E0; font-size: 14px; line-height: 1.8; }
+        .modal-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .modal-btn {
+            padding: 14px 24px; border-radius: 8px; cursor: pointer;
+            font-size: 13px; letter-spacing: 2px; transition: all var(--transition);
+            text-decoration: none; display: flex; align-items: center; justify-content: center;
+            font-family: inherit; border: none; font-weight: 500;
+        }
+        .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+        .btn-outline:hover { background: rgba(212,175,55,0.08); }
+
+        .toast {
+            position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(120px);
+            background: rgba(212,175,55,0.95); color: var(--bg); padding: 14px 30px;
+            border-radius: 30px; font-size: 13px; letter-spacing: 2px; font-weight: 600;
+            z-index: 400; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 35px rgba(212,175,55,0.5); white-space: nowrap;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        .lightbox {
+            position: fixed; inset: 0; z-index: 350; background: rgba(0,0,0,0.96); backdrop-filter: blur(12px);
+            display: none; align-items: center; justify-content: center; cursor: zoom-out;
+        }
+        .lightbox.show { display: flex; }
+        .lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 10px; animation: zoomIn 0.3s ease; }
+        @keyframes zoomIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .lightbox-close { position: absolute; top: 24px; right: 32px; color: var(--gold); font-size: 34px; cursor: pointer; background: none; border: none; z-index: 1; }
+
+        footer { text-align: center; padding: 40px 20px; border-top: 1px solid var(--border); color: #555; font-size: 12px; letter-spacing: 3px; }
+
+        @media (max-width: 768px) {
+            nav { padding: 12px 16px; }
+            nav .logo { font-size: 17px; letter-spacing: 2px; }
+            nav .nav-links { gap: 10px; }
+            nav .nav-links a { font-size: 11px; letter-spacing: 1px; }
+            .hero { padding: 120px 16px 50px; }
+            .hero h1 { letter-spacing: 6px; }
+            .hero .stats { gap: 30px; }
+            .hero .stat span { font-size: 24px; }
+            .filter-tab { padding: 8px 16px; font-size: 11px; letter-spacing: 2px; }
+            .products-section { padding: 30px 14px 80px; }
+            .card-image { height: 200px; }
+            .card.featured .card-image { height: 220px; }
+            .card-body { padding: 14px 12px; }
+            .card-name { font-size: 13px; }
+            .card-price { font-size: 18px; }
+            .card-icon { font-size: 40px; }
+            .card.featured .card-icon { font-size: 56px; }
+            .modal { padding: 30px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-loader" id="pageLoader">
+    <div class="loader-ring"></div>
+    <div class="loader-text">CHWY 醞絲美</div>
+</div>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="toast" id="toast"></div>
+
+<nav id="navbar">
+    <div class="logo">CHWY 醞絲美</div>
+    <div class="nav-links">
+        <a href="index.html">← 返回首頁</a>
+        <a href="about.html">品牌故事</a>
+        <a href="contact.html">聯絡我們</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="label">CHWY · PREMIUM COLLECTION</div>
+    <h1>尊寵商品系列</h1>
+    <p>醫美級保養 · 從修護到美白</p>
+    <div class="stats">
+        <div class="stat"><span id="stat-total">0</span>款精選商品</div>
+        <div class="stat"><span>2</span>大核心系列</div>
+        <div class="stat"><span>15+</span>年研發實力</div>
+    </div>
+</section>
+
+<div class="filter-bar">
+    <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">全部商品</button>
+        <button class="filter-tab" data-filter="repair">修護系列</button>
+        <button class="filter-tab" data-filter="whitening">美白系列</button>
+    </div>
+    <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search" placeholder="搜尋商品名稱或核心成分...">
+        <button class="search-clear" id="searchClear" aria-label="清除搜尋">✕</button>
+    </div>
+    <div class="active-filters" id="activeFilters"></div>
+</div>
+
+<section class="products-section">
+    <div class="product-count">目前顯示 <span id="visible-count">0</span> 款商品</div>
+    <div class="grid" id="grid"></div>
+</section>
+
+<button class="back-to-top" id="backToTop" aria-label="回到頂部">↑</button>
+
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" aria-label="關閉" onclick="closeLightbox()">✕</button>
+    <img src="" alt="" id="lightboxImg">
+</div>
+
+<div class="modal-bg" id="detailModal">
+    <div class="modal">
+        <button class="modal-close" onclick="closeDetailModal()">×</button>
+        <div class="modal-image-wrap" id="m-img-wrap" title="點擊放大圖片">
+            <div class="modal-icon" id="m-icon">🧴</div>
+            <img src="" alt="" id="m-img" loading="lazy" onerror="this.parentElement.classList.add('icon-fallback')">
+        </div>
+        <div class="modal-name" id="m-name"></div>
+        <div class="modal-spec" id="m-spec"></div>
+        <div class="modal-price" id="m-price"></div>
+        <div class="modal-core">
+            <div class="modal-core-label">核心成分 · CORE INGREDIENTS</div>
+            <div class="modal-core-text" id="m-core"></div>
+        </div>
+        <div class="modal-detail" id="m-detail-wrap" style="display:none;">
+            <div class="modal-detail-label">功效詳情 · BENEFITS</div>
+            <div class="modal-detail-text" id="m-detail"></div>
+        </div>
+        <div class="modal-btns">
+            <button class="modal-btn btn-outline" onclick="closeDetailModal()">關閉視窗</button>
+        </div>
+    </div>
+</div>
+
+<footer>© 2026 CHWY 醞絲美 · 醞釀科技美膚 · All Rights Reserved</footer>
+
+<script>
+    'use strict';
+
+    // ==================== 商品數據（已根據你提供的圖片檔名更新） ====================
+    const PRODUCTS = [
+        { id:1, img:'S__60752115.jpg', cat:'repair', name:'透明質酸鈉保濕面膜', spec:'5片/盒', price:330, icon:'💧', core:'專利酵母抗衰、多層次保濕技術，深層補水鎖水', tag:'熱銷', detail:'專利酵母抗衰配方，多層次保濕技術。潤、透、彈、亮、嫩、淨、修七大維度進行服貼肌膚深層補水。' },
+        { id:2, img:'S__60752007_0.jpg', cat:'repair', name:'玻色因抗皺緊緻面膜', spec:'5片/盒', price:400, icon:'✨', core:'促進膠原蛋白再生、提亮膚色，抗皺緊緻雙效合一', tag:'熱銷', detail:'促進膠原蛋白再生，提升肌膚活力，有效抗氧、提亮膚色多種活性膠原蛋白，提升肌膚活力。' },
+        { id:3, img:'', cat:'repair', name:'玻色因酵母精華水', spec:'100ml', price:580, icon:'💎', core:'流珠微囊精華、核心抗老成分，化妝水奢華升級', detail:'流珠微囊精華，改良微噴霧頭隨心噴，天然植物精華，活性滲透力強。核心抗老成分，保濕的神仙水。' },
+        { id:4, img:'S__60752016_0.jpg', cat:'repair', name:'玻色因酵母精華乳', spec:'100g', price:680, icon:'🌸', core:'肌膚表面形成薄薄的保護膜，鎖住水分與營養', detail:'防敏、修護、抗衰的多種植物精華而成，在肌膚表面形成輕薄薄薄的保護膜，防止肌膚水分流失，是一款會消失的乳液！' },
+        { id:5, img:'S__60752018_0.jpg', cat:'repair', name:'玻色因繃帶面霜', spec:'50g', price:750, icon:'👑', core:'30%高純度玻色因溶液、緊緻撫紋，抗老旗艦', featured:true, tag:'明星', detail:'30%高純度玻色因溶液，金繃帶乳霜之稱從肌底緊緻紋補抗衰，肌膚提拉腋彈潤，促進膠原新生力，觸膚即融的肌膚保護膜。' },
+        { id:6, img:'S__60752088_0.jpg', cat:'repair', name:'抗皺嫩膚眼霜', spec:'15g', price:800, icon:'👁️', core:'淡化皺紋、呵護敏感眼周，溫和有感', detail:'蘊含淡化皺紋面膜，按摩緊緻眼周肌，適用於眼周、眉紋、頸紋、溝紋等紋路…呵護敏感眼周，不易導致眼周脂肪粒。' },
+        { id:7, img:'S__60752062_0.jpg', cat:'repair', name:'蜂姿精華蜜', spec:'30ml', price:1080, icon:'🍯', core:'強化護理損傷肌膚，蜂膠精萃修復力', detail:'具有蜂蜜抗氧等多功效，透過滲透保濕性柔珠吸收，增加肌膚保水功能，肌膚補水通道，強化護理侵害肌膚。' },
+        { id:8, img:'', cat:'repair', name:'寡肽修護凍乾粉套盒', spec:'凍乾粉組', price:1080, icon:'🧪', core:'乾粉濕瓶、重組多種膠原蛋白，醫美級修護', detail:'乾分瓶保存較好活性，免污染過濾水份及減少，重組多種膠原蛋白淨痘控油、補水保濕、收縮毛孔。' },
+        { id:9, img:'S__60752022_0.jpg', cat:'repair', name:'膠原蛋白肌底液', spec:'50ml', price:1080, icon:'💧', core:'高精尖修補肌底、強韌皮膚結構，建構健康屏障', detail:'膠原蛋白重組，智慧補水，源頭滋養乾渴細胞植萃精華抗衰抗氧化，高精尖修補肌底修護肌膚彈性，調節肌膚更新，淡潤暗沉。' },
+        { id:10, img:'S__60752042_0.jpg', cat:'repair', name:'視黃醇緊緻時空膠囊', spec:'30粒', price:1080, icon:'⏳', core:'淡化色素、強韌皮脂、改善乾燥，A醇凍齡膠囊', featured:true, detail:'調節膚色及角質層滋潤，淡化色素有效破壞肌膚老化，滋潤保濕，強韌皮脂優良的性，使肌膚滋潤，吸收乾燥。' },
+        { id:11, img:'S__60752092_0.jpg', cat:'repair', name:'鮮肌精粹麗膚油', spec:'30ml', price:980, icon:'🌿', core:'營養豐富的脆弱肌、營養豐富的抗氧，天然植萃精油', detail:'滋潤脆弱肌膚，在肌膚表面形成保護膜敏感，一抹化水，肌膚無油感無負擔修護肌膚防止龜裂，抗氧滋潤保護肌膚屏障。' },
+        { id:14, img:'S__60752061_0.jpg', cat:'repair', name:'膠原蛋白塗抹面膜', spec:'50g', price:1080, icon:'🎭', core:'雙膠原同補、提亮抗衰老，塗抹式精華面膜', detail:'含膠原蛋白精華成分，水潤輕薄的乳霜質地雙膠原同補，緊緻彈潤、提亮、抗老化肌膚質地輕透好吸收，防禦滋養，熬夜也無懼初老。' },
+        { id:15, img:'', cat:'repair', name:'藍精靈膠原精華霜', spec:'50g', price:1080, icon:'💙', core:'藍銅勝肽凍齡、強韌支撐起鬆垮，藍銅明星霜', detail:'藍銅勝肽是保養界中的藍寶石「凍齡之王」促進膠原蛋白損傷，強韌損傷，支撐起鬆垮肌給敏弱肌最安全的補水蓋，舒緩修護肌膚。' },
+        { id:16, img:'S__60752041_0.jpg', cat:'repair', name:'藍銅肽精華液', spec:'30ml', price:1080, icon:'🔵', core:'修護敏弱肌、保水緊實，敏弱肌救星', detail:'藍銅肽是保養界中的藍寶石「凍齡之王」抗氧抗老化。激活敏弱肌帶來卓越修護能力，豐富滋養小分子，重塑肌膚基底，保水，緊實。' },
+        { id:17, img:'S__60752103_0.jpg', cat:'repair', name:'藍銅肽次拋精華液', spec:'20支/盒', price:1080, icon:'💉', core:'精準取量、改善肌膚亮澤，無菌次拋設計', detail:'多元成分強強聯手，輕薄的水潤質感，輕觸間水滑如絲，不黏膩，改善肌膚亮澤、乾燥肌膚、瑩潤水面。方便，精準取量！' },
+        { id:18, img:'S__60752119.jpg', cat:'repair', name:'新顏凝時抗皺緊緻精華蜜', spec:'30支/盒', price:1180, icon:'⏰', core:'十重抗皺原料、秒吸收解決鬆垮，凍時旗艦', featured:true, tag:'明星', detail:'內含人參根精萃、玻色因、膠原等十重抗皺原料，合成源頭抗衰全面提亮肌膚自我緊緻。秒吸解決無效模仿！容量5支/30支架構。' },
+        { id:19, img:'', cat:'repair', name:'花蜜瑰萃微凝珠精華水', spec:'110ml', price:600, icon:'🌹', core:'玫瑰花水、鎖水鎖油、縮小毛孔，溫和爽膚水', detail:'濃鬱玫瑰花水精萃，能幫助肌膚底鎖住水分，親膚保濕，讓肌膚滋潤、玫瑰花瓣，縮小毛孔，有效滋潤水嫩肌膚。' },
+        { id:20, img:'S__60752124_0.jpg', cat:'repair', name:'胺基酸煥顏洗面乳', spec:'100g', price:400, icon:'🧼', core:'溫和深層滋潤、不乾澀，每日潔顏首選', detail:'多種組成，敏感肌膚保濕肌膚，夏可控油、秋冬可保濕春，零刺激、抗氧化、濃濃優質泡沫，洗後觸感不干澀不緊繃。容量100g/500g。' },
+        { id:21, img:'S__60752108_0.jpg', cat:'repair', name:'胺基酸煥顏洗面乳 大容量', spec:'500g', price:1000, icon:'🧼', core:'溫和深層滋潤、不乾澀，家庭號超值裝', detail:'多種組成，敏感肌膚保濕肌膚，夏可控油、秋冬可保濕春，零刺激、抗氧化、濃濃優質泡沫，洗後觸感不干澀不緊繃。容量100g/500g。' },
+        { id:22, img:'', cat:'repair', name:'金瓶清透防曬乳', spec:'40ml', price:550, icon:'☀️', core:'SPF50 8h耐熱UVB、PA+++，輕透不黏膩', detail:'SPF50 8h抵抗UVB、PA+++阻擋UVA傷害水感乳狀，微米級，快速成膜，實測防水防汗全面防禦抗曬，結合物理防曬+化學防曬。' },
+        { id:23, img:'', cat:'repair', name:'黑瓶倍護防曬乳', spec:'30ml', price:580, icon:'🌑', core:'高倍防曬精華養膚，邊防曬邊保養', detail:'SPF50+防曬UVB、PA+++阻斷UVA傷害清透水感不油膩，高倍防護，精華養膚。打造隱形肌膚的防曬霜，無懼光老！' },
+        { id:24, img:'S__60752111_0.jpg', cat:'repair', name:'絲絨蜜語柔膚身體乳', spec:'200ml', price:380, icon:'🤍', core:'菸鹼醯胺、燕窩萃取、重鎖水，全身柔膚', detail:'含煙醯胺、燕窩萃取物…等十大名貴保濕成分，搭配酪梨樹果脂形成接觸膜，雙重鎖住水分肌膚，讓你的肌膚充滿水潤高光。' },
+        { id:25, img:'S__60752114_0.jpg', cat:'repair', name:'玻色因抗皺緊緻眼膜貼', spec:'5片/盒', price:350, icon:'👀', core:'全面覆蓋眼周、提升緊緻度，眼周抗老急救', detail:'含多種植物萃取物，配合活性碳黑膜布精準修剪，全面覆蓋眼周眉尾，改善眼周皮膚乾紋、細紋，提升緊緻眼周，讓眼部更顯年輕態。' },
+        { id:26, img:'', cat:'repair', name:'源肌舒緩凝膠（敏感肌專研）', spec:'30g', price:980, icon:'🌵', core:'仙人掌精華、10分鐘去紅5分鐘止癢，敏感肌救星', detail:'含高濃度仙人掌精華，針對敏感肌10分鐘去紅5分鐘止癢，塗上冰冰涼涼，四分之一就可感受效果。日常補水護理、曬後安撫，也能使用膚質輕薄不油膩。' },
+        { id:27, img:'S__60752107_0.jpg', cat:'repair', name:'臻愛鉑金尊寵面霜', spec:'30g', price:1180, icon:'💍', core:'輕量手勢、彈潤抗衰、全效型，奢華頂級保養', featured:true, detail:'具有不暈膩的質感，輕盈輕盈、彈潤抗衰、水潤保濕、瑩潤細膩，進行淡撫細紋和皺紋。是一款全效型乳霜！' },
+        { id:28, img:'S__60752087_0.jpg', cat:'repair', name:'草本防斷洗髮乳', spec:'300g', price:680, icon:'🌱', core:'22種草本成分、喚醒毛囊，強韌髮根', detail:'合格草本配方，蘊含22種草本成分，頭皮漢方成分可預防減少發稀疏斷裂，分岔的現象長期補充毛囊營養，喚醒毛囊生長活力。' },
+        { id:29, img:'S__60752010_0.jpg', cat:'repair', name:'氨基酸蓬鬆洗髮乳', spec:'300ml', price:400, icon:'💆', core:'深清毛囊、髮根立、清甜花香', detail:'水油平衡高濃度營養，深清毛囊污無矽髮根獨立因子，髮絲蓬鬆洗髮乳，清甜花果香，修護損傷護髮絲增強彈性活力。' },
+        { id:30, img:'S__60752127_0.jpg', cat:'repair', name:'控油祛屑洗髮乳', spec:'300ml', price:400, icon:'🧴', core:'植萃萃取、深層去油去屑，清爽不緊繃', detail:'金縷梅，清潔髮絲剩餘油脂，減少油脂生成。植萃及草本萃取精華，讓頭皮暢快呼吸改善大油頭，頭皮深層去油去屑，沁心芳香。' },
+        { id:31, img:'S__60752097_0.jpg', cat:'repair', name:'白樺樹汁雲朵沐浴露', spec:'300ml', price:380, icon:'🛁', core:'深層保濕、靜謐抗氧化，雲朵般綿密泡沫', detail:'內含白樺樹汁，分子結構與肌膚相近，使肌膚快速吸收深層保濕水潤嫩膚，調節鎮靜抗氧化，徹底配方天然呵護肌膚。' },
+        { id:32, img:'S__60752098_0.jpg', cat:'repair', name:'白樺樹汁蓬鬆洗髮露', spec:'300ml', price:380, icon:'🌳', core:'支撐髮絲、泡棉綿密，輕盈蓬鬆髮型', detail:'內含白樺樹汁，控油相當，補充頭皮水分不油膩強力支撐髮絲更輕盈，軟消失洗出自然蓬鬆。泡棉綿密輕鬆帶走禿鷹！' },
+        { id:33, img:'S__60752096_0.jpg', cat:'repair', name:'白樺樹汁順滑護髮膜', spec:'150ml', price:380, icon:'🪞', core:'改善蛋白質流失、增加蛋白質，深度滋養', detail:'白樺樹汁細膩保濕、修復。同時微量元素、星巴克與白樺脂醇，改善頭髮蛋白質流失，增加光澤。塗抹休眠刻即順滑，隨時隨地方便快速打造秀髮。' },
+        { id:34, img:'', cat:'repair', name:'白樺樹汁洗護沐套盒', spec:'3件/套', price:920, icon:'🎁', core:'結構與人體細胞液相似、快速滲透，全身呵護組', detail:'核心功效達到保濕鎖水、調節鎮靜、抗氧化及控油平衡。結構與人體細胞液肌膚，能快速滲透肌膚角質，深層滋潤乾燥肌膚，修補受損髮絲。' },
+        { id:35, img:'', cat:'repair', name:'紗布款冷敷貼', spec:'5片/盒', price:350, icon:'🩹', core:'醫美級無菌紗布，術後修護冷敷首選', detail:'採用標準紗布膜材，質地好，精華含量高。微創後、受損肌、敏感肌肉等皮膚保養適用配方修復，醫美級愛用冷敷貼。' },
+        { id:36, img:'', cat:'repair', name:'抗敏保濕噴霧', spec:'100ml', price:300, icon:'💨', core:'細密噴霧、冰爽修護，肌膚急救隨身瓶', detail:'細密噴霧，吸收肌膚日常乾燥成分，為敏感弱的肌膚提供微環境冰爽膚感，一噴解渴，抗氧抗敏薄膜修護。' },
+        { id:37, img:'S__60752112_0.jpg', cat:'repair', name:'植物草本洗衣液', spec:'250ml', price:350, icon:'👕', core:'抑菌99%、中性溫和不傷手，貼身衣物呵護', detail:'植物草本洗衣液-內衣褲專用：抑菌99%，除蟎99%，細緻潔淨內衣，氣味清新。貼身內衣的安全保鑣，PH中性溫和不刺激不傷手！' },
+        { id:38, img:'S__60752105_0.jpg', cat:'whitening', name:'養膚人參珍珠膏 旅行裝', spec:'5g', price:250, icon:'🫧', core:'替代底妝、自然白皙、免卸妝，輕巧攜帶', detail:'替代底妝，珍珠美白因子外美膚、內養膚外部遮瑕提亮肌，上臉輕拍呈現自然自顏膚色內部淡化黑色素並修護肌膚，保養品免卸妝。容量30g/5g。' },
+        { id:39, img:'S__60752109_0.jpg', cat:'whitening', name:'養膚人參珍珠膏', spec:'30g', price:1180, icon:'🌟', core:'外美膚內養膚、淡化黑色素，明星貴婦膏', featured:true, tag:'明星', detail:'替代底妝，珍珠美白因子外美膚、內養膚外部遮瑕提亮肌，上臉輕拍呈現自然自顏膚色內部淡化黑色素並修護肌膚，保養品免卸妝。容量30g/5g。' },
+        { id:40, img:'S__60752104_0.jpg', cat:'whitening', name:'素顏蟲草膠原果凍膏', spec:'30g', price:1180, icon:'💛', core:'草本漢方、重塑暗沉黃，逆齡貴婦膏', featured:true, detail:'獨特膠原，果凍的質感，一抹水感自然白皙。草本漢方，如乳霜均勻塗抹，改善肌膚暗黃暗沉內部養膚嫩白外部均勻膚色，保養品免卸妝。' },
+        { id:41, img:'S__60752102_0.jpg', cat:'whitening', name:'珍珠隔離潤膚乳', spec:'30g', price:400, icon:'🤍', core:'輕薄水潤、磨皮白皙、不假白，妝前打底神器', detail:'易推開，輕薄水潤光感，妝前隱形防護。珍珠粉配方，磨皮白皙，自然不死白按鈕精萃，水潤不黏膩，上妝更服貼。' },
+        { id:42, img:'', cat:'whitening', name:'臻白淨斑精華蜜', spec:'30支/盒', price:1500, icon:'⚪', core:'狙擊暗沉、浮現斑點、次拋設計，淡斑旗艦', tag:'NEW', detail:'有效認證精研成分，狙擊暗沉、溶解、痘印，次拋包裝保鮮潔淨，鎖植萃取草本原料製造減少色素沉澱，提亮淡斑，溫和不刺激。' },
+        { id:43, img:'S__60752086_0.jpg', cat:'whitening', name:'光蘊淨白祛斑精華霜', spec:'30g', price:1500, icon:'💡', core:'淡化色斑黑色素，亮白潤透，密集淨白', featured:true, tag:'NEW', detail:'深層美白祛斑成分，改善肌膚膚色暗沉，黑色素淡化色素並預防色素沉積，亮白潤透肌膚認證，有效植萃草本成分，溫和美白零刺激。' },
+        { id:44, img:'S__60752079_0.jpg', cat:'whitening', name:'煥白淡斑面膜', spec:'10片/盒', price:1000, icon:'✨', core:'菸鹼醯胺377、抑制黑色素形成，密集煥白', detail:'植物防敏添加，內涵菸鹼醯胺、377、馬齒莧萃取物等美白成分。濃黑素、減淡黃氣、改善肌膚暗沉，擁有美白透亮膚感！' },
+        { id:45, img:'S__60752078_0.jpg', cat:'whitening', name:'黃金軟膜粉', spec:'500g', price:688, icon:'🪙', core:'水分狀避水蒸、提亮膚色，沙龍級面膜粉', detail:'補水美白法寶，形成凝膜狀避免水分蒸發，透氣空氣貼合度高，幫助氧氣吸收維穩緊緻添加微金面膜粉，讓肌膚提亮膚色、水潤澎彈。' },
+    ];
+
+    let currentFilter = 'all';
+    let searchKeyword = '';
+    const grid = document.getElementById('grid');
+
+    // ==================== 商品詳情 Modal ====================
+    function openDetailModal(id) {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return;
+        const imgSrc = p.img ? `images/${p.img}` : `images/${p.id}.png`;
+        document.getElementById('m-img-wrap').classList.remove('icon-fallback');
+        document.getElementById('m-img').src = imgSrc;
+        document.getElementById('m-img').alt = p.name;
+        document.getElementById('m-icon').textContent = p.icon;
+        document.getElementById('m-name').textContent = p.name;
+        document.getElementById('m-spec').textContent = p.spec;
+        document.getElementById('m-price').innerHTML = `<small>NT$ </small>${p.price.toLocaleString()}`;
+        document.getElementById('m-core').textContent = p.core;
+        const detailWrap = document.getElementById('m-detail-wrap');
+        const detailText = document.getElementById('m-detail');
+        if (p.detail) {
+            detailText.textContent = p.detail;
+            detailWrap.style.display = 'block';
+        } else {
+            detailWrap.style.display = 'none';
+        }
+        document.getElementById('detailModal').classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+        document.getElementById('detailModal').classList.remove('show');
+        document.body.style.overflow = '';
+    }
+
+    // ==================== 商品渲染 ====================
+    function highlightText(text, kw) {
+        if (!kw || kw.length < 1) return text;
+        const esc = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return text.replace(new RegExp(`(${esc})`, 'gi'), '<span class="highlight">$1</span>');
+    }
+
+    function render() {
+        const filtered = PRODUCTS.filter(p => {
+            if (currentFilter !== 'all' && p.cat !== currentFilter) return false;
+            if (searchKeyword && !p.name.toLowerCase().includes(searchKeyword) && !p.core.toLowerCase().includes(searchKeyword)) return false;
+            return true;
+        });
+        document.getElementById('visible-count').textContent = filtered.length;
+        updateActiveFilters();
+        if (filtered.length === 0) {
+            grid.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><div class="empty-text">找不到符合的商品</div><button class="empty-reset" onclick="resetFilter()">清除篩選條件</button></div>`;
+            return;
+        }
+        grid.innerHTML = filtered.map((p, i) => {
+            const imgSrc = p.img ? `images/${p.img}` : `images/${p.id}.png`;
+            return `<div class="card ${p.featured ? 'featured' : ''}" data-id="${p.id}" style="animation-delay:${Math.min(i*0.035,0.55)}s" tabindex="0" role="button" aria-label="${p.name}，NT$${p.price}">
+                ${p.tag ? `<span class="badge ${p.tag==='NEW'?'new':'hot'}">${p.tag}</span>` : ''}
+                <div class="card-image">
+                    <div class="card-icon">${p.icon}</div>
+                    <span class="zoom-hint">🔍</span>
+                    <img src="" data-src="${imgSrc}" alt="${p.name}" class="lazy-img" onerror="this.parentElement.classList.add('icon-fallback');this.src='';" onclick="event.stopPropagation();openLightbox('${imgSrc}','${p.name}')">
+                    <div class="card-overlay"><div class="card-overlay-title">CORE INGREDIENTS</div><div class="card-overlay-text">${highlightText(p.core, searchKeyword)}</div></div>
+                </div>
+                <div class="card-body">
+                    <div class="card-category">${p.cat==='repair'?'修護系列':'美白系列'}</div>
+                    <div class="card-name">${highlightText(p.name, searchKeyword)}</div>
+                    <div class="card-spec">${p.spec}</div>
+                    <div class="card-price"><small>NT$</small>${p.price.toLocaleString()}</div>
+                    <button class="card-learn-more" onclick="event.stopPropagation();openDetailModal(${p.id})">📖 了解更多</button>
+                </div>
+            </div>`;
+        }).join('');
+
+        grid.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', e => {
+                if (e.target.closest('button') || (e.target.tagName === 'IMG' && e.target.closest('.card-image'))) return;
+                openDetailModal(parseInt(card.dataset.id));
+            });
+            card.addEventListener('keydown', e => { if (e.key === 'Enter') openDetailModal(parseInt(card.dataset.id)); });
+        });
+
+        lazyLoader.refresh();
+        checkDeepLink();
+    }
+
+    // ==================== 搜尋過濾 ====================
+    function updateActiveFilters() {
+        const container = document.getElementById('activeFilters');
+        let html = '';
+        if (currentFilter !== 'all') html += `<span class="active-filter-tag">${currentFilter==='repair'?'修護系列':'美白系列'} <button onclick="clearCatFilter()">✕</button></span>`;
+        if (searchKeyword) html += `<span class="active-filter-tag">搜尋：${searchKeyword} <button onclick="clearSearchFilter()">✕</button></span>`;
+        container.innerHTML = html;
+    }
+
+    function clearCatFilter() {
+        currentFilter = 'all';
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        document.querySelector('[data-filter="all"]').classList.add('active');
+        render();
+    }
+
+    function clearSearchFilter() {
+        searchKeyword = '';
+        document.getElementById('search').value = '';
+        document.getElementById('searchClear').classList.remove('visible');
+        render();
+    }
+
+    function resetFilter() {
+        currentFilter = 'all';
+        searchKeyword = '';
+        document.getElementById('search').value = '';
+        document.getElementById('searchClear').classList.remove('visible');
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        document.querySelector('[data-filter="all"]').classList.add('active');
+        render();
+    }
+
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            currentFilter = tab.dataset.filter;
+            render();
+        });
+    });
+
+    let searchTimer;
+    document.getElementById('search').addEventListener('input', e => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+            searchKeyword = e.target.value.trim().toLowerCase();
+            document.getElementById('searchClear').classList.toggle('visible', searchKeyword.length > 0);
+            render();
+        }, 300);
+    });
+    document.getElementById('searchClear').addEventListener('click', clearSearchFilter);
+
+    // ==================== 燈箱 ====================
+    function openLightbox(src, alt) {
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightboxImg').alt = alt;
+        document.getElementById('lightbox').classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('show'); document.body.style.overflow = ''; }
+
+    // ==================== 回到頂部 ====================
+    const backToTopBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => { backToTopBtn.classList.toggle('visible', scrollY > 500); }, { passive: true });
+    backToTopBtn.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ==================== Toast ====================
+    let toastTimer;
+    function showToast(msg, type = '') {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.className = 'toast ' + type + ' show';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // ==================== 事件綁定 ====================
+    document.getElementById('detailModal').addEventListener('click', e => { if (e.target.id === 'detailModal') closeDetailModal(); });
+    document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDetailModal(); closeLightbox(); } });
+    document.addEventListener('contextmenu', e => { if (e.target.closest('.card') || e.target.closest('.modal')) { e.preventDefault(); showToast('🔒 內容受版權保護'); } });
+
+    // 長按複製商品資訊
+    let lpTimer;
+    document.addEventListener('touchstart', e => {
+        const card = e.target.closest('.card');
+        if (!card) return;
+        lpTimer = setTimeout(() => {
+            const p = PRODUCTS.find(x => x.id === parseInt(card.dataset.id));
+            if (p) navigator.clipboard.writeText(`${p.name}\n${p.spec}\nNT$${p.price}\n${p.core}`).then(() => showToast('📋 已複製商品資訊'));
+        }, 800);
+    }, { passive: true });
+    document.addEventListener('touchend', () => clearTimeout(lpTimer));
+    document.addEventListener('touchmove', () => clearTimeout(lpTimer));
+
+    // ==================== 進度條 & 導覽列 ====================
+    window.addEventListener('scroll', () => {
+        document.getElementById('scrollProgress').style.width = (scrollY / (document.body.scrollHeight - innerHeight) * 100) + '%';
+        document.getElementById('navbar').classList.toggle('compact', scrollY > 60);
+    }, { passive: true });
+
+    // ==================== 圖片懶載入 ====================
+    const lazyLoader = (function() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    const src = img.dataset.src;
+                    if (src && !img.src) {
+                        img.src = src;
+                        img.removeAttribute('data-src');
+                        img.classList.remove('lazy-img');
+                    }
+                    observer.unobserve(img);
+                }
+            });
+        }, { rootMargin: '100px' });
+        return {
+            observe: (img) => observer.observe(img),
+            refresh: () => {
+                document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img));
+            }
+        };
+    })();
+
+    // ==================== 深度連結 ====================
+    function checkDeepLink() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('product');
+        if (!productId) return;
+        const p = PRODUCTS.find(x => x.id === parseInt(productId));
+        if (!p) return;
+        const card = document.querySelector(`.card[data-id="${productId}"]`);
+        if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.style.boxShadow = '0 0 35px rgba(212,175,55,0.8)';
+            card.style.transition = 'box-shadow 0.5s';
+            setTimeout(() => card.style.boxShadow = '', 2000);
+            history.replaceState(null, '', window.location.pathname);
+        }
+    }
+
+    // ==================== 啟動 ====================
+    document.getElementById('stat-total').textContent = PRODUCTS.length;
+    function renderSkeleton() {
+        grid.innerHTML = Array(8).fill(`<div class="skeleton-card"><div class="skeleton-image"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line medium"></div><div class="skeleton-line"></div></div></div>`).join('');
+    }
+    renderSkeleton();
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('pageLoader').classList.add('hidden');
+            render();
+        }, 500);
+    });
+</script>
+</body>
+</html>
